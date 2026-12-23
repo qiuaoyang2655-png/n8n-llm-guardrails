@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-12-23T23:51:51.615Z",
+  "workflows_tested": 5,
+  "all_passed": true,
+  "suites": {
+    "support_triage": {
+      "passed": true,
+      "replayed_tickets": 20,
+      "priority_flagged": 14,
+      "honest_missed_cases": [
+        "E17"
+      ],
+      "banned_refund_phrase_caught": true
+    },
+    "inbound_lead_router": {
+      "passed": true,
+      "injection_blocked": true,
+      "injection_route": "ignore_spam",
+      "incomplete_hot_downgraded_to": "needs_enrichment"
+    },
+    "global_error_dlq": {
+      "passed": true,
+      "auth_401_class": "auth_credential_failure",
+      "secret_redacted": true,
+      "rate_limit_429_class": "transient_retryable"
+    },
+    "invoice_math_guardrail": {
+      "passed": true,
+      "hallucinated_math_caught": true,
+      "flags_triggered": [
+        "LINE_2_MATH_MISMATCH: expected 50, got 60",
+        "SUBTOTAL_MISMATCH: expected 197, got 207",
+        "TOTAL_MISMATCH: expected 212, got 232"
+      ],
+      "clean_invoice_verified": true
+    },
+    "outbound_compliance_guardrail": {
+      "passed": true,
+      "bad_draft_blocked": true,
+      "violations_caught": [
+        "PLACEHOLDER_EMAIL_BLOCKED: email@testco.com",
+        "FORBIDDEN_GUARANTEE_CLAIM",
+        "FORBIDDEN_100_ACCURATE",
+        "UNVERIFIED_CLIENT_CASE_STUDY",
+        "UNCONFIRMED_MEETING_COMMITMENT"
+      ],
+      "clean_draft_passed": true
+    }
+  }
+}
