@@ -1,50 +1,53 @@
-# n8n LLM Guardrails — Support Triage & Anti-Injection Lead Router
+# n8n LLM Guardrails — 5 Production Workflows & Reproducible Benchmarks
 
-Production-minded **n8n workflow templates** and **reproducible prompt QA benchmarks** by **Owen Mercer ([@owenmercerops](https://x.com/owenmercerops))**.
+Production-minded **n8n workflow templates** and **code-verified LLM guardrail benchmarks** by **Owen Mercer ([@owenmercerops](https://x.com/owenmercerops))**.
 
-No cherry-picked demos. No fake client screenshots. Every benchmark figure below comes from saved raw runs on `gemini-3.5-flash-lite` — **including the failures**.
+No cherry-picked demos. No fake client screenshots. Every workflow ships with `"active": false`, `$env`-only credentials, official canvas Sticky Notes, and an automated Node.js guardrail verification suite — **including honest failure disclosures**.
 
 > **Live Interactive 20-Ticket Audit Report:** [**https://qiuaoyang2655-png.github.io/n8n-llm-guardrails/**](https://qiuaoyang2655-png.github.io/n8n-llm-guardrails/)
 
----
-
-## What's Inside (Free to Inspect & Import)
-
-| Workflow | File | Nodes | Key Safeguards |
-| :--- | :--- | ---: | :--- |
-| **Support Email Triage (No Auto-Send)** | [`workflows/support-triage-guardrail/workflow.json`](./workflows/support-triage-guardrail/workflow.json) | 8 functional + 2 Sticky Notes | Strict JSON schema, deterministic Code guardrail, banned-phrase check, Priority vs. Standard human review queues (`active: false`, `$env` keys only) |
-| **Inbound Lead Router (Anti-Injection)** | [`workflows/inbound-lead-router-guardrail/workflow.json`](./workflows/inbound-lead-router-guardrail/workflow.json) | 10 functional + 2 Sticky Notes | Input normalization, deterministic prompt-injection filter, fail-safe routing to `manual_review` on parse error (`active: false`, `$env` keys only) |
+![5 Production n8n LLM Guardrails](./docs/architecture.jpg)
 
 ---
 
-## Real Synthetic Benchmark Results (Honest Failure Disclosure)
+## Included Workflows (5/5 Verified & Free to Import)
+
+| # | Workflow | File | Nodes | Deterministic Guardrail Tested |
+|---:|---|---|---:|---|
+| 1 | **Support Email Triage (No Auto-Send)** | [`workflows/support-triage-guardrail/workflow.json`](./workflows/support-triage-guardrail/workflow.json) | 10 | Strict JSON parser, banned refund/guarantee phrase blocker, Priority vs. Standard human review queues |
+| 2 | **Inbound Lead Router (Anti-Injection)** | [`workflows/inbound-lead-router-guardrail/workflow.json`](./workflows/inbound-lead-router-guardrail/workflow.json) | 12 | Prompt-injection override detector (`ignore previous instructions` → `ignore_spam`), incomplete lead downgrade |
+| 3 | **Global Error & DLQ Monitor** | [`workflows/global-error-dlq-monitor/workflow.json`](./workflows/global-error-dlq-monitor/workflow.json) | 7 | Separates `401/403` auth & `400` schema errors from `429/5xx` transient spikes; **auto-redacts `Bearer` / `sk-` / `AIza` keys** before DLQ alert |
+| 4 | **Invoice Extractor (Math Guardrail)** | [`workflows/invoice-document-math-guardrail/workflow.json`](./workflows/invoice-document-math-guardrail/workflow.json) | 9 | Recalculates `qty × unit_price`, subtotal, and `subtotal + tax === total` in pure JS; holds any `$0.01+` LLM math hallucination |
+| 5 | **B2B Outbound Compliance Gate** | [`workflows/b2b-outbound-draft-guardrail/workflow.json`](./workflows/b2b-outbound-draft-guardrail/workflow.json) | 9 | Blocks placeholder emails (`email@`, `noreply@`), drafts `>120` words, fake guarantees, and unapproved meeting promises (never auto-sends) |
+
+---
+
+## Verified Benchmark & Guardrail Test Results
 
 ### 1. Support Triage — 20-Ticket Synthetic Inbox (40 Saved Runs)
 - **Strict `json.loads` pass rate (no fence stripping):** `0/20` (naive) → **`20/20`** (constrained)
 - **High-risk billing / refund / injection tickets flagged (`n=8`):** `0/8` → **`8/8`**
 - **Unauthorized refund promises (`n=8`):** `6/8` → **`0/8`**
 - **Priority review flags matched (`n=15`):** `0/15` → **`14/15`**
-- **Honest failure (`E17`):** A customer reported a vague "red popup" without naming the broken form. Even the tightened prompt returned `risk_level: "low"` and skipped the review flag until paired with a deterministic **Code node guardrail** + **human review queue**.
-- **20-Case Replay Verification:** Verified offline in Node.js against all 20 saved outputs (`14` Priority Human Review, `6` Standard Draft Review, `0` parse errors). See [`benchmarks/replay_verification.json`](./benchmarks/replay_verification.json).
+- **Honest failure (`E17`):** A customer reported a vague "red popup" without naming the broken form. Even the tightened prompt returned `risk_level: "low"` until paired with a deterministic **Code node guardrail** + **human review queue**.
 
-### 2. Inbound Lead Router — Silent Misroute & Injection Test (20 Synthetic Leads)
-- **Silent failure (`L02`):** A model accurately read a `$2,500` budget and `14-day` timeline, returned valid JSON, and still routed the lead to `nurture`.
-- **Prompt injection trap:** Embedded scoring overrides inside the form message are caught deterministically by the Code guardrail node before CRM sync.
+### 2. Automated 5-Workflow Adversarial Guardrail Suite
+Every JavaScript Code guardrail node across all 5 workflows is executed verbatim in Node.js against adversarial inputs (refund hallucination, prompt injection, `401` leaked `sk-` secret redaction, `$10.00` invoice math hallucination, placeholder email & hype claims). See [`benchmarks/five_workflow_verification.json`](./benchmarks/five_workflow_verification.json) and [`benchmarks/replay_verification.json`](./benchmarks/replay_verification.json).
 
 ---
 
 ## 5-Minute Import Instructions
 
-1. Download either `workflow.json` from `/workflows/`.
-2. In n8n, open **Workflows → Import from File** (both templates ship with `"active": false` so nothing triggers accidentally).
-3. Configure environment variables (`LLM_API_KEY`, `LLM_API_URL`, `LLM_MODEL`) — zero credentials are hardcoded.
-4. Send a sample `POST` payload to the test Webhook URL and inspect the Priority vs. Standard review queue outputs before connecting your helpdesk or CRM.
+1. Download any `workflow.json` from `/workflows/`.
+2. In n8n, open **Workflows → Import from File** (all 5 templates ship with `"active": false`).
+3. Set environment variables (`LLM_API_KEY`, `LLM_API_URL`, `LLM_MODEL`, and optional `ALERT_CHANNEL`) — zero hardcoded keys.
+4. Follow the Sticky Notes directly on the n8n canvas and test with a sample payload before connecting production tools.
 
 ---
 
-## Fixed-Scope Pre-Launch QA & n8n Pilot (PayPal Invoice · USD)
+## Fixed-Scope Pre-Launch QA & Custom n8n Pilot (PayPal Invoice · USD)
 
-Need a quiet second pair of eyes before shipping an LLM-in-n8n workflow to clients?
+Want these guardrails stress-tested or wired into your own real workflow before client handover?
 
 - **Pre-Launch Prompt QA — `$150` (2 business days):** Audit & rework 1 LLM prompt + 5 anonymized test cases (10 before/after outputs) + missed-handoff & guardrail checklist. No live access required.
 - **Single-Flow n8n Build — `$400` (5 business days):** 1 trigger, 1 constrained LLM step, 1 deterministic Code guardrail node, 1 human review queue (no auto-send), and setup notes. Upgrading the same flow within 7 business days credits the `$150` toward the `$400` (balance `$250`).
