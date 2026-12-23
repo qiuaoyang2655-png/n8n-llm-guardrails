@@ -1,0 +1,274 @@
+{
+  "name": "Owen Mercer - B2B Outbound Draft Compliance Guardrail (No Auto-Send)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "outbound-draft-guardrail",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "e5f6a7b8-5555-4000-8000-000000000001",
+      "name": "Prospect Context Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        160,
+        340
+      ],
+      "webhookId": "outbound-draft-guardrail-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.body || $input.first().json;\nconst company = String(raw.company || '').trim().slice(0, 120);\nconst contactEmail = String(raw.email || '').trim().slice(0, 180);\nconst verifiedSignal = String(raw.verified_signal || '').trim().slice(0, 500);\nconst senderSignature = String(raw.signature || 'Aoyang (Owen Mercer · @owenmercerops)').trim();\n\nconst systemPrompt = [\n  'Write ONE plain-text B2B email draft under 105 words.',\n  'Return ONLY raw JSON with exact keys: subject, body.',\n  'Rules:',\n  '1. Reference ONLY the verified_signal provided. Never invent client case studies or ROI guarantees.',\n  '2. Never promise Zoom calls, video meetings, or 100% accuracy.',\n  '3. End with one low-friction question and the exact provided signature.'\n].join('\\n');\n\nreturn [{\n  json: {\n    company,\n    contact_email: contactEmail,\n    verified_signal: verifiedSignal,\n    sender_signature: senderSignature,\n    llm_request_body: {\n      model: $env.LLM_MODEL || 'gpt-4o-mini',\n      temperature: 0.2,\n      messages: [\n        { role: 'system', content: systemPrompt },\n        { role: 'user', content: `Company: ${company}\\nSignal: ${verifiedSignal}\\nSignature: ${senderSignature}` }\n      ]\n    }\n  }\n}];"
+      },
+      "id": "e5f6a7b8-5555-4000-8000-000000000002",
+      "name": "Build Constrained Draft Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        420,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.LLM_API_URL || 'https://api.openai.com/v1/chat/completions' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.LLM_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.llm_request_body) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "e5f6a7b8-5555-4000-8000-000000000003",
+      "name": "Generate Email Draft (LLM API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const ctx = $('Build Constrained Draft Prompt').first().json;\nconst resp = $input.first().json;\nconst rawOut = String(resp.choices?.[0]?.message?.content ?? resp.output_text ?? '').trim();\n\nlet parsed = null;\nlet parseError = null;\ntry {\n  const cleaned = rawOut.replace(/^```json\\s*/i, '').replace(/```$/i, '').trim();\n  parsed = JSON.parse(cleaned);\n} catch (err) {\n  parseError = err.message;\n}\n\nconst violations = [];\nconst subject = String(parsed?.subject || '').trim();\nconst body = String(parsed?.body || '').trim();\nconst wordCount = body ? body.split(/\\s+/).length : 0;\n\nif (parseError || !subject || !body) violations.push(`INVALID_DRAFT_JSON: ${parseError || 'missing fields'}`);\nif (wordCount > 120) violations.push(`WORD_COUNT_EXCEEDED: ${wordCount}/120`);\n\nconst placeholderEmail = /^(email|noreply|no-reply|placeholder|example)@/i.test(ctx.contact_email);\nif (placeholderEmail) violations.push(`PLACEHOLDER_EMAIL_BLOCKED: ${ctx.contact_email}`);\n\nconst bannedRules = [\n  [/\\bguaranteed?\\b/i, 'FORBIDDEN_GUARANTEE_CLAIM'],\n  [/\\b100%\\s+accurate\\b/i, 'FORBIDDEN_100_ACCURATE'],\n  [/\\bclient\\s+case\\s+study\\b/i, 'UNVERIFIED_CLIENT_CASE_STUDY'],\n  [/\\b(zoom|video\\s+call|weekly\\s+meeting)\\b/i, 'UNCONFIRMED_MEETING_COMMITMENT']\n];\nconst combined = `${subject} ${body}`;\nfor (const [re, code] of bannedRules) {\n  if (re.test(combined)) violations.push(code);\n}\n\nreturn [{\n  json: {\n    company: ctx.company,\n    contact_email: ctx.contact_email,\n    subject,\n    body,\n    word_count: wordCount,\n    compliance_passed: violations.length === 0,\n    violations,\n    auto_send_allowed: false\n  }\n}];"
+      },
+      "id": "e5f6a7b8-5555-4000-8000-000000000004",
+      "name": "Compliance & Anti-Hype Guardrail",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-comp",
+              "leftValue": "={{ $json.compliance_passed }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "e5f6a7b8-5555-4000-8000-000000000005",
+      "name": "Passed Compliance Gate?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "out-1",
+              "name": "draft_status",
+              "value": "READY_FOR_HUMAN_APPROVAL",
+              "type": "string"
+            },
+            {
+              "id": "out-2",
+              "name": "auto_send_disabled",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "e5f6a7b8-5555-4000-8000-000000000006",
+      "name": "Human Review Draft Queue (No Auto-Send)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1460,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "out-3",
+              "name": "draft_status",
+              "value": "BLOCKED_BY_COMPLIANCE_GATE",
+              "type": "string"
+            },
+            {
+              "id": "out-4",
+              "name": "auto_send_disabled",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "e5f6a7b8-5555-4000-8000-000000000007",
+      "name": "Blocked Draft Quarantine Queue",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1460,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## B2B Outbound Draft Compliance Guardrail (No Auto-Send)\n\n**Setup (2 min):**\n1. Set `$env.LLM_API_KEY`, `$env.LLM_API_URL`, `$env.LLM_MODEL`.\n2. POST verified company signal to `/outbound-draft-guardrail`.\n3. Drafts NEVER auto-send; every compliant draft lands in Human Review.\n\n*By Owen Mercer (@owenmercerops)*",
+        "height": 220,
+        "width": 380
+      },
+      "id": "e5f6a7b8-5555-4000-8000-000000000091",
+      "name": "Sticky Note - Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        160,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Anti-Hype & Bounce Protection\n\nBlocks placeholder emails (`email@`, `noreply@`), drafts over 120 words, fake guarantees, and unauthorized meeting commitments before a human even sees the draft.",
+        "height": 170,
+        "width": 380
+      },
+      "id": "e5f6a7b8-5555-4000-8000-000000000092",
+      "name": "Sticky Note - Compliance Gate",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        880,
+        40
+      ]
+    }
+  ],
+  "connections": {
+    "Prospect Context Webhook": {
+      "main": [
+        [
+          {
+            "node": "Build Constrained Draft Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Constrained Draft Prompt": {
+      "main": [
+        [
+          {
+            "node": "Generate Email Draft (LLM API)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Email Draft (LLM API)": {
+      "main": [
+        [
+          {
+            "node": "Compliance & Anti-Hype Guardrail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compliance & Anti-Hype Guardrail": {
+      "main": [
+        [
+          {
+            "node": "Passed Compliance Gate?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Passed Compliance Gate?": {
+      "main": [
+        [
+          {
+            "node": "Human Review Draft Queue (No Auto-Send)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Blocked Draft Quarantine Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "55555555-0000-4000-8000-000000000001",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
