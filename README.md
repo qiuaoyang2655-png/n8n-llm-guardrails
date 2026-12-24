@@ -45,14 +45,14 @@ Every JavaScript Code guardrail node across all 5 workflows is executed verbatim
 
 ---
 
-## Fixed-Scope Pre-Launch QA & Custom n8n Pilot (PayPal Invoice · USD)
+## Fixed-Scope n8n Guardrail Hardening & Custom Pilot (PayPal Invoice · USD)
 
 Want these guardrails stress-tested or wired into your own real workflow before client handover?
 
-- **Pre-Launch Prompt QA — `$150` (2 business days):** Audit & rework 1 LLM prompt + 5 anonymized test cases (10 before/after outputs) + missed-handoff & guardrail checklist. No live access required.
+- **n8n Workflow Guardrail Hardening — `$150` (48 hours):** Send 1 exported `workflow.json` + 5 anonymized test payloads → receive a hardened `workflow.json` with a deterministic JS Code guardrail node, tightened JSON prompt, and 10-run before/after replay report. No live access required.
 - **Single-Flow n8n Build — `$400` (5 business days):** 1 trigger, 1 constrained LLM step, 1 deterministic Code guardrail node, 1 human review queue (no auto-send), and setup notes. Upgrading the same flow within 7 business days credits the `$150` toward the `$400` (balance `$250`).
 
-*Scope note: Async written handoff; payment via PayPal Invoice (USD) before kickoff once test cases are agreed. No crypto, trading bots, or gambling projects.*
+*Scope note: Async written handoff by Aoyang Qiu (Owen Mercer · `@owenmercerops`); payment via PayPal Invoice (USD) before kickoff once test cases are agreed. No crypto, trading bots, or gambling projects.*
 
 - **DM `"BUILD"` on X:** [@owenmercerops](https://x.com/owenmercerops)
 - **Email:** `qiuaoyang2655@gmail.com`
