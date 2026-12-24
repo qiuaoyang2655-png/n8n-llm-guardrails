@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T23:51:51.615Z",
+  "generated_at": "2026-12-24T00:02:26.294Z",
   "workflows_tested": 5,
   "all_passed": true,
   "suites": {
@@ -10,7 +10,7 @@
       "honest_missed_cases": [
         "E17"
       ],
-      "banned_refund_phrase_caught": true
+      "low_risk_refund_promise_caught": true
     },
     "inbound_lead_router": {
       "passed": true,
