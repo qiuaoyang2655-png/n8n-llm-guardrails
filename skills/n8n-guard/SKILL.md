@@ -14,11 +14,11 @@ Run deterministic safety checks on any n8n `workflow.json` **before** activating
 
 ## Quick Command
 ```bash
-npx github:qiuaoyang2655-png/n8n-llm-guardrails audit ./workflow.json --fail-under 85
+npx github:owenmercerops/n8n-llm-guardrails audit ./workflow.json --fail-under 85
 ```
 For a client-ready Markdown audit table:
 ```bash
-npx github:qiuaoyang2655-png/n8n-llm-guardrails audit ./workflow.json --md
+npx github:owenmercerops/n8n-llm-guardrails audit ./workflow.json --md
 ```
 
 ## Mandatory Pre-Deploy Rules

@@ -17,14 +17,14 @@ Using `n8n-mcp` or AI coding agents to generate n8n workflows? Syntax validation
 Audit any n8n `workflow.json` or directory right now with `npx`:
 
 ```bash
-npx github:qiuaoyang2655-png/n8n-llm-guardrails audit ./workflow.json
+npx github:owenmercerops/n8n-llm-guardrails audit ./workflow.json
 ```
 
 Generate a client-ready Markdown audit report or enforce a CI/CD score gate:
 
 ```bash
-npx github:qiuaoyang2655-png/n8n-llm-guardrails audit ./workflows --md
-npx github:qiuaoyang2655-png/n8n-llm-guardrails audit ./workflow.json --fail-under 85
+npx github:owenmercerops/n8n-llm-guardrails audit ./workflows --md
+npx github:owenmercerops/n8n-llm-guardrails audit ./workflow.json --fail-under 85
 ```
 
 ### Add the `n8n-guard` Agent Skill (Claude Code / Cursor / Antigravity)
@@ -40,8 +40,8 @@ Sampling 19 real AI/email/Slack/agent templates from `enescingoz/awesome-n8n-tem
 
 ---
 
-> **Try Live Split-Screen 24/7 AI Booking Agent Simulator:** [**https://qiuaoyang2655-png.github.io/n8n-llm-guardrails/booking-agent-demo.html**](https://qiuaoyang2655-png.github.io/n8n-llm-guardrails/booking-agent-demo.html)  
-> **Live Interactive 20-Ticket Audit Report:** [**https://qiuaoyang2655-png.github.io/n8n-llm-guardrails/**](https://qiuaoyang2655-png.github.io/n8n-llm-guardrails/)
+> **Try Live Split-Screen 24/7 AI Booking Agent Simulator:** [**https://owenmercerops.github.io/n8n-llm-guardrails/booking-agent-demo.html**](https://owenmercerops.github.io/n8n-llm-guardrails/booking-agent-demo.html)  
+> **Live Interactive 20-Ticket Audit Report:** [**https://owenmercerops.github.io/n8n-llm-guardrails/**](https://owenmercerops.github.io/n8n-llm-guardrails/)
 
 ![5 Production n8n LLM Guardrails](./docs/architecture.jpg)
 
@@ -91,7 +91,6 @@ Want these guardrails stress-tested or wired into your own real workflow before 
 - **n8n Workflow Guardrail Hardening — `$150` (48 hours):** Send 1 exported `workflow.json` + 5 anonymized test payloads → receive a hardened `workflow.json` (`100/100` `n8n-guard` score) with a deterministic JS Code guardrail node, tightened JSON prompt, and 10-run before/after replay report. No live access required.
 - **Single-Flow n8n Build — `$400` (5 business days):** 1 trigger, 1 constrained LLM step, 1 deterministic Code guardrail node, 1 human review queue (no auto-send), and setup notes. Upgrading the same flow within 7 business days credits the `$150` toward the `$400` (balance `$250`).
 
-*Scope note: Async written handoff by Aoyang Qiu (Owen Mercer · `@owenmercerops`); payment via PayPal Invoice (USD) before kickoff once test cases are agreed. No crypto, trading bots, or gambling projects.*
+*Scope note: Async written handoff by Owen Mercer (`@owenmercerops`); payment via PayPal Invoice (USD) before kickoff once test cases are agreed. No crypto, trading bots, or gambling projects.*
 
 - **DM `"BUILD"` on X:** [@owenmercerops](https://x.com/owenmercerops)
-- **Email:** `qiuaoyang2655@gmail.com`
