@@ -1,0 +1,29 @@
+{
+  "name": "n8n-guard",
+  "version": "1.0.0",
+  "description": "Zero-dependency security and LLM guardrail auditor for n8n workflow.json files",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "n8n-guard": "./bin/n8n-guard.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/n8n-guard.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "n8n",
+    "n8n-mcp",
+    "llm-guardrails",
+    "ai-agent",
+    "security",
+    "workflow-audit"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qiuaoyang2655-png/n8n-llm-guardrails"
+  },
+  "homepage": "https://github.com/qiuaoyang2655-png/n8n-llm-guardrails"
+}

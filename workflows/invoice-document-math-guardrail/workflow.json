@@ -6,7 +6,8 @@
         "httpMethod": "POST",
         "path": "invoice-audit-sample",
         "responseMode": "onReceived",
-        "options": {}
+        "options": {},
+        "authentication": "headerAuth"
       },
       "id": "d4e5f6a7-4444-4000-8000-000000000001",
       "name": "Inbound Invoice Webhook",
@@ -62,7 +63,10 @@
       "position": [
         680,
         340
-      ]
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1500
     },
     {
       "parameters": {

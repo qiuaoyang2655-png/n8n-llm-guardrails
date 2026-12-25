@@ -6,7 +6,8 @@
         "httpMethod": "POST",
         "path": "lead-router-sample",
         "responseMode": "onReceived",
-        "options": {}
+        "options": {},
+        "authentication": "headerAuth"
       },
       "id": "b2c3d4e5-2222-4000-8000-000000000001",
       "name": "Inbound Lead Webhook",
@@ -75,7 +76,10 @@
       "position": [
         900,
         340
-      ]
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1500
     },
     {
       "parameters": {

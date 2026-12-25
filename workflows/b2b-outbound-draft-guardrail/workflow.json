@@ -6,7 +6,8 @@
         "httpMethod": "POST",
         "path": "outbound-draft-guardrail",
         "responseMode": "onReceived",
-        "options": {}
+        "options": {},
+        "authentication": "headerAuth"
       },
       "id": "e5f6a7b8-5555-4000-8000-000000000001",
       "name": "Prospect Context Webhook",
@@ -62,7 +63,10 @@
       "position": [
         680,
         340
-      ]
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1500
     },
     {
       "parameters": {

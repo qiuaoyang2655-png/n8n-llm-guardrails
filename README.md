@@ -1,8 +1,39 @@
-# n8n LLM Guardrails — 6 Production Workflows & Reproducible Benchmarks
+# n8n-guard & n8n LLM Guardrails
 
-Production-minded **n8n workflow templates** and **code-verified LLM guardrail benchmarks** by **Owen Mercer ([@owenmercerops](https://x.com/owenmercerops))**.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![Node >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](./package.json)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-blue.svg)](./package.json)
 
-No cherry-picked demos. No fake client screenshots. Every workflow ships with `"active": false`, `$env`-only credentials, official canvas Sticky Notes, and an automated Node.js guardrail verification suite — **including honest failure disclosures**.
+**Zero-dependency pre-deploy security & LLM guardrail CLI (`n8n-guard`), Agent Skill, and 6 verified n8n workflow templates** by **Owen Mercer ([@owenmercerops](https://x.com/owenmercerops))**.
+
+Using `n8n-mcp` or AI coding agents to generate n8n workflows? Syntax validation is not production safety. **`n8n-guard`** audits any exported `workflow.json` in 1 second to catch **hardcoded API keys, SSRF / raw `$json` URLs, unguarded LLM-to-side-effect wiring, unauthenticated webhooks, missing JSON schema checks, and missing human escalation paths**.
+
+> 💼 **Need a production n8n workflow audited, hardened, or built for you?** Fixed-scope async delivery via PayPal Invoice (USD): **`$49` single-node fix (24h)** · **`$150` full guardrail hardening + replay suite (48h)** · **`$400` single-flow build (5d)**. [See scope & DM `@owenmercerops` →](#fixed-scope-n8n-guardrail-hardening--custom-pilot-paypal-invoice--usd)
+
+---
+
+## Quick Start (1 Command, Zero Install)
+
+Audit any n8n `workflow.json` or directory right now with `npx`:
+
+```bash
+npx github:qiuaoyang2655-png/n8n-llm-guardrails audit ./workflow.json
+```
+
+Generate a client-ready Markdown audit report or enforce a CI/CD score gate:
+
+```bash
+npx github:qiuaoyang2655-png/n8n-llm-guardrails audit ./workflows --md
+npx github:qiuaoyang2655-png/n8n-llm-guardrails audit ./workflow.json --fail-under 85
+```
+
+### Add the `n8n-guard` Agent Skill (Claude Code / Cursor / Antigravity)
+Copy [`skills/n8n-guard/SKILL.md`](./skills/n8n-guard/SKILL.md) into your `.agents/skills/n8n-guard/` or `.claude/skills/n8n-guard/` directory so your AI agent automatically runs `n8n-guard` after editing workflows with `n8n-mcp`.
+
+### 10 Deterministic Rules Checked (`0–100` Score)
+`HARDCODED_SECRET` (`-30`) · `UNGUARDED_LLM_SIDE_EFFECT` (`-25`) · `SSRF_OR_RAW_URL` (`-20`) · `UNAUTHENTICATED_WEBHOOK` (`-15`) · `ACTIVE_BY_DEFAULT` (`-10`) · `MISSING_ERROR_RESILIENCE` (`-10`) · `UNVALIDATED_LLM_OUTPUT` (`-10`) · `NO_HUMAN_ESCALATION_PATH` (`-10`) · `MISSING_IDEMPOTENCY` (`-5`) · `MISSING_HTTP_TIMEOUT` (`-5`).
+
+---
 
 > **Try Live Split-Screen 24/7 AI Booking Agent Simulator:** [**https://qiuaoyang2655-png.github.io/n8n-llm-guardrails/booking-agent-demo.html**](https://qiuaoyang2655-png.github.io/n8n-llm-guardrails/booking-agent-demo.html)  
 > **Live Interactive 20-Ticket Audit Report:** [**https://qiuaoyang2655-png.github.io/n8n-llm-guardrails/**](https://qiuaoyang2655-png.github.io/n8n-llm-guardrails/)
@@ -51,7 +82,8 @@ Every JavaScript Code guardrail node across all 5 workflows is executed verbatim
 
 Want these guardrails stress-tested or wired into your own real workflow before client handover?
 
-- **n8n Workflow Guardrail Hardening — `$150` (48 hours):** Send 1 exported `workflow.json` + 5 anonymized test payloads → receive a hardened `workflow.json` with a deterministic JS Code guardrail node, tightened JSON prompt, and 10-run before/after replay report. No live access required.
+- **Single-Node Guardrail Fix — `$49` (24 hours):** Fix 1 flagged `CRITICAL`/`HIGH` node from an `n8n-guard` audit (auth, SSRF allowlist, JSON guardrail, or idempotency check) with before/after verification output.
+- **n8n Workflow Guardrail Hardening — `$150` (48 hours):** Send 1 exported `workflow.json` + 5 anonymized test payloads → receive a hardened `workflow.json` (`100/100` `n8n-guard` score) with a deterministic JS Code guardrail node, tightened JSON prompt, and 10-run before/after replay report. No live access required.
 - **Single-Flow n8n Build — `$400` (5 business days):** 1 trigger, 1 constrained LLM step, 1 deterministic Code guardrail node, 1 human review queue (no auto-send), and setup notes. Upgrading the same flow within 7 business days credits the `$150` toward the `$400` (balance `$250`).
 
 *Scope note: Async written handoff by Aoyang Qiu (Owen Mercer · `@owenmercerops`); payment via PayPal Invoice (USD) before kickoff once test cases are agreed. No crypto, trading bots, or gambling projects.*
