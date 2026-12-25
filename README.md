@@ -33,6 +33,11 @@ Copy [`skills/n8n-guard/SKILL.md`](./skills/n8n-guard/SKILL.md) into your `.agen
 ### 10 Deterministic Rules Checked (`0–100` Score)
 `HARDCODED_SECRET` (`-30`) · `UNGUARDED_LLM_SIDE_EFFECT` (`-25`) · `SSRF_OR_RAW_URL` (`-20`) · `UNAUTHENTICATED_WEBHOOK` (`-15`) · `ACTIVE_BY_DEFAULT` (`-10`) · `MISSING_ERROR_RESILIENCE` (`-10`) · `UNVALIDATED_LLM_OUTPUT` (`-10`) · `NO_HUMAN_ESCALATION_PATH` (`-10`) · `MISSING_IDEMPOTENCY` (`-5`) · `MISSING_HTTP_TIMEOUT` (`-5`).
 
+### Live Benchmark: 19 Popular Public n8n Templates Audited (`63.9 / 100` Avg)
+Sampling 19 real AI/email/Slack/agent templates from `enescingoz/awesome-n8n-templates` (26.9K★) on 2026-12-25 (`benchmarks/public_templates_audit_19.json`):
+- **Grades:** `4 PASS (≥85)` · `9 WARN (60–84)` · **`6 HIGH RISK (<60)`** (**79%** below production threshold)
+- **Top failure modes:** `89%` (`17/19`) missing LLM retry/error handling · `63%` (`12/19`) unvalidated LLM output · `58%` (`11/19`) missing HTTP timeout · **`32%` (`6/19`) direct LLM → outbound side-effect with zero deterministic guardrail** · **`26%` (`5/19`) unauthenticated webhooks** · `16%` (`3/19`) `"active": true` on import.
+
 ---
 
 > **Try Live Split-Screen 24/7 AI Booking Agent Simulator:** [**https://qiuaoyang2655-png.github.io/n8n-llm-guardrails/booking-agent-demo.html**](https://qiuaoyang2655-png.github.io/n8n-llm-guardrails/booking-agent-demo.html)  

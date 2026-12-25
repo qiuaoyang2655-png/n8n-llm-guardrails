@@ -1,0 +1,988 @@
+{
+  "source_repo": "enescingoz/awesome-n8n-templates",
+  "source_stars": 26955,
+  "audited_count": 19,
+  "grades": {
+    "PASS": 4,
+    "WARN": 9,
+    "HIGH RISK": 6
+  },
+  "rule_frequency": {
+    "MISSING_ERROR_RESILIENCE": 17,
+    "UNVALIDATED_LLM_OUTPUT": 12,
+    "MISSING_HTTP_TIMEOUT": 11,
+    "UNGUARDED_LLM_SIDE_EFFECT": 6,
+    "UNAUTHENTICATED_WEBHOOK": 5,
+    "NO_HUMAN_ESCALATION_PATH": 5,
+    "ACTIVE_BY_DEFAULT": 3,
+    "MISSING_IDEMPOTENCY": 3,
+    "SSRF_OR_RAW_URL": 1
+  },
+  "avg_score": 63.9,
+  "workflows": [
+    {
+      "path": "AI_Research_RAG_and_Data_Analysis/Analyze tradingview.com charts with Chrome extension, N8N and OpenAI.json",
+      "score": 55,
+      "grade": "HIGH RISK",
+      "nodes": 5,
+      "llmNodes": 1,
+      "rules": [
+        "ACTIVE_BY_DEFAULT",
+        "MISSING_ERROR_RESILIENCE",
+        "UNAUTHENTICATED_WEBHOOK",
+        "UNVALIDATED_LLM_OUTPUT"
+      ],
+      "findings": [
+        {
+          "rule": "UNAUTHENTICATED_WEBHOOK",
+          "severity": "HIGH",
+          "penalty": 15,
+          "node": "Webhook",
+          "detail": "Webhook has authentication=\"none\" with no immediate downstream secret check."
+        },
+        {
+          "rule": "ACTIVE_BY_DEFAULT",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "<workflow>",
+          "detail": "Top-level \"active\" is true."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "UNVALIDATED_LLM_OUTPUT",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI",
+          "detail": "No strict JSON schema / JSON.parse validation detected for LLM output."
+        }
+      ]
+    },
+    {
+      "path": "AI_Research_RAG_and_Data_Analysis/Reconcile Rent Payments with Local Excel Spreadsheet and OpenAI.json",
+      "score": 90,
+      "grade": "PASS",
+      "nodes": 17,
+      "llmNodes": 4,
+      "rules": [
+        "MISSING_ERROR_RESILIENCE"
+      ],
+      "findings": [
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Get Tenant Details",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Get Property Details",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI Chat Model",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Reconcile Rental Payments",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        }
+      ]
+    },
+    {
+      "path": "Database_and_Storage/Talk to your SQLite database with a LangChain AI Agent.json",
+      "score": 75,
+      "grade": "WARN",
+      "nodes": 13,
+      "llmNodes": 3,
+      "rules": [
+        "MISSING_ERROR_RESILIENCE",
+        "MISSING_HTTP_TIMEOUT",
+        "UNVALIDATED_LLM_OUTPUT"
+      ],
+      "findings": [
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI Chat Model",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "AI Agent",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Chat Trigger",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "UNVALIDATED_LLM_OUTPUT",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI Chat Model",
+          "detail": "No strict JSON schema / JSON.parse validation detected for LLM output."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Get chinook.zip example",
+          "detail": "HTTP Request has no options.timeout configured."
+        }
+      ]
+    },
+    {
+      "path": "Gmail_and_Email_Automation/Basic Automatic Gmail Email Labelling with OpenAI and Gmail API.json",
+      "score": 70,
+      "grade": "WARN",
+      "nodes": 13,
+      "llmNodes": 2,
+      "rules": [
+        "MISSING_ERROR_RESILIENCE",
+        "NO_HUMAN_ESCALATION_PATH",
+        "UNVALIDATED_LLM_OUTPUT"
+      ],
+      "findings": [
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI Chat Model1",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "UNVALIDATED_LLM_OUTPUT",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI Chat Model1",
+          "detail": "No strict JSON schema / JSON.parse validation detected for LLM output."
+        },
+        {
+          "rule": "NO_HUMAN_ESCALATION_PATH",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI Chat Model1",
+          "detail": "Workflow executes side effects from LLM without any If/Switch escalation branch."
+        }
+      ]
+    },
+    {
+      "path": "Gmail_and_Email_Automation/InboxZero Lite - AI Email Classifier.json",
+      "score": 90,
+      "grade": "PASS",
+      "nodes": 6,
+      "llmNodes": 1,
+      "rules": [
+        "NO_HUMAN_ESCALATION_PATH"
+      ],
+      "findings": [
+        {
+          "rule": "NO_HUMAN_ESCALATION_PATH",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "AI: Classify",
+          "detail": "Workflow executes side effects from LLM without any If/Switch escalation branch."
+        }
+      ]
+    },
+    {
+      "path": "Google_Drive_and_Google_Sheets/Automated End-to-End Fine-Tuning of OpenAI Models with Google Drive Integration.json",
+      "score": 75,
+      "grade": "WARN",
+      "nodes": 9,
+      "llmNodes": 5,
+      "rules": [
+        "MISSING_ERROR_RESILIENCE",
+        "MISSING_HTTP_TIMEOUT",
+        "UNVALIDATED_LLM_OUTPUT"
+      ],
+      "findings": [
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "AI Agent",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "When chat message received",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI Chat Model",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Upload File",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Create Fine-tuning Job",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "UNVALIDATED_LLM_OUTPUT",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "AI Agent",
+          "detail": "No strict JSON schema / JSON.parse validation detected for LLM output."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Create Fine-tuning Job",
+          "detail": "HTTP Request has no options.timeout configured."
+        }
+      ]
+    },
+    {
+      "path": "Instagram_Twitter_Social_Media/OpenAI-powered tweet generator.json",
+      "score": 40,
+      "grade": "HIGH RISK",
+      "nodes": 5,
+      "llmNodes": 1,
+      "rules": [
+        "MISSING_ERROR_RESILIENCE",
+        "MISSING_HTTP_TIMEOUT",
+        "NO_HUMAN_ESCALATION_PATH",
+        "UNGUARDED_LLM_SIDE_EFFECT",
+        "UNVALIDATED_LLM_OUTPUT"
+      ],
+      "findings": [
+        {
+          "rule": "UNGUARDED_LLM_SIDE_EFFECT",
+          "severity": "CRITICAL",
+          "penalty": 25,
+          "node": "HTTP Request -> Airtable",
+          "detail": "LLM output flows to external side effect without a deterministic Code/If/Switch guardrail."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "HTTP Request",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "UNVALIDATED_LLM_OUTPUT",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "HTTP Request",
+          "detail": "No strict JSON schema / JSON.parse validation detected for LLM output."
+        },
+        {
+          "rule": "NO_HUMAN_ESCALATION_PATH",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "HTTP Request",
+          "detail": "Workflow executes side effects from LLM without any If/Switch escalation branch."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "HTTP Request",
+          "detail": "HTTP Request has no options.timeout configured."
+        }
+      ]
+    },
+    {
+      "path": "OpenAI_and_LLMs/AI Agent to chat with you Search Console Data, using OpenAI and Postgres.json",
+      "score": 60,
+      "grade": "WARN",
+      "nodes": 30,
+      "llmNodes": 3,
+      "rules": [
+        "ACTIVE_BY_DEFAULT",
+        "MISSING_ERROR_RESILIENCE",
+        "MISSING_HTTP_TIMEOUT",
+        "MISSING_IDEMPOTENCY",
+        "UNVALIDATED_LLM_OUTPUT"
+      ],
+      "findings": [
+        {
+          "rule": "ACTIVE_BY_DEFAULT",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "<workflow>",
+          "detail": "Top-level \"active\" is true."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI Chat Model",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Call Search Console Tool",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "AI Agent",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "UNVALIDATED_LLM_OUTPUT",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI Chat Model",
+          "detail": "No strict JSON schema / JSON.parse validation detected for LLM output."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Search Console - Get Custom Insights",
+          "detail": "HTTP Request has no options.timeout configured."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "## Search Console - Get List of Properties",
+          "detail": "HTTP Request has no options.timeout configured."
+        },
+        {
+          "rule": "MISSING_IDEMPOTENCY",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Webhook - ChatInput",
+          "detail": "Webhook + side-effect workflow has no idempotency or deduplication key."
+        }
+      ]
+    },
+    {
+      "path": "OpenAI_and_LLMs/AI Social Media Caption Creator creates social media post captions in Airtable.json",
+      "score": 45,
+      "grade": "HIGH RISK",
+      "nodes": 10,
+      "llmNodes": 2,
+      "rules": [
+        "MISSING_ERROR_RESILIENCE",
+        "NO_HUMAN_ESCALATION_PATH",
+        "UNGUARDED_LLM_SIDE_EFFECT",
+        "UNVALIDATED_LLM_OUTPUT"
+      ],
+      "findings": [
+        {
+          "rule": "UNGUARDED_LLM_SIDE_EFFECT",
+          "severity": "CRITICAL",
+          "penalty": 25,
+          "node": "AI Agent -> Post Caption into Airtable Record",
+          "detail": "LLM output flows to external side effect without a deterministic Code/If/Switch guardrail."
+        },
+        {
+          "rule": "UNGUARDED_LLM_SIDE_EFFECT",
+          "severity": "CRITICAL",
+          "penalty": 25,
+          "node": "OpenAI Chat Model -> Post Caption into Airtable Record",
+          "detail": "LLM output flows to external side effect without a deterministic Code/If/Switch guardrail."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "AI Agent",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI Chat Model",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "UNVALIDATED_LLM_OUTPUT",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "AI Agent",
+          "detail": "No strict JSON schema / JSON.parse validation detected for LLM output."
+        },
+        {
+          "rule": "NO_HUMAN_ESCALATION_PATH",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "AI Agent",
+          "detail": "Workflow executes side effects from LLM without any If/Switch escalation branch."
+        }
+      ]
+    },
+    {
+      "path": "OpenAI_and_LLMs/Advanced AI Demo (Presented at AI Developers #14 meetup).json",
+      "score": 10,
+      "grade": "HIGH RISK",
+      "nodes": 39,
+      "llmNodes": 9,
+      "rules": [
+        "MISSING_ERROR_RESILIENCE",
+        "MISSING_HTTP_TIMEOUT",
+        "MISSING_IDEMPOTENCY",
+        "SSRF_OR_RAW_URL",
+        "UNAUTHENTICATED_WEBHOOK",
+        "UNGUARDED_LLM_SIDE_EFFECT",
+        "UNVALIDATED_LLM_OUTPUT"
+      ],
+      "findings": [
+        {
+          "rule": "UNGUARDED_LLM_SIDE_EFFECT",
+          "severity": "CRITICAL",
+          "penalty": 25,
+          "node": "Assign label with AI -> Add automation label",
+          "detail": "LLM output flows to external side effect without a deterministic Code/If/Switch guardrail."
+        },
+        {
+          "rule": "UNGUARDED_LLM_SIDE_EFFECT",
+          "severity": "CRITICAL",
+          "penalty": 25,
+          "node": "Assign label with AI -> Add music label",
+          "detail": "LLM output flows to external side effect without a deterministic Code/If/Switch guardrail."
+        },
+        {
+          "rule": "SSRF_OR_RAW_URL",
+          "severity": "HIGH",
+          "penalty": 20,
+          "node": "Download PDF",
+          "detail": "HTTP Request uses raw unvalidated $json URL (={{ $json.file_url }})."
+        },
+        {
+          "rule": "UNAUTHENTICATED_WEBHOOK",
+          "severity": "HIGH",
+          "penalty": 15,
+          "node": "Webhook",
+          "detail": "Webhook has authentication=\"none\" with no immediate downstream secret check."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI Chat Model",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Question and Answer Chain",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Anthropic Chat Model",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Get calendar availability",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Appointment booking agent",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Book appointment",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "When chat message received",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI Chat Model1",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Assign label with AI",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "UNVALIDATED_LLM_OUTPUT",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI Chat Model",
+          "detail": "No strict JSON schema / JSON.parse validation detected for LLM output."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Download PDF",
+          "detail": "HTTP Request has no options.timeout configured."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Get calendar availability",
+          "detail": "HTTP Request has no options.timeout configured."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Book appointment",
+          "detail": "HTTP Request has no options.timeout configured."
+        },
+        {
+          "rule": "MISSING_IDEMPOTENCY",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Webhook",
+          "detail": "Webhook + side-effect workflow has no idempotency or deduplication key."
+        }
+      ]
+    },
+    {
+      "path": "OpenAI_and_LLMs/Claude AI Morning Brief.json",
+      "score": 40,
+      "grade": "HIGH RISK",
+      "nodes": 4,
+      "llmNodes": 1,
+      "rules": [
+        "MISSING_ERROR_RESILIENCE",
+        "MISSING_HTTP_TIMEOUT",
+        "NO_HUMAN_ESCALATION_PATH",
+        "UNGUARDED_LLM_SIDE_EFFECT",
+        "UNVALIDATED_LLM_OUTPUT"
+      ],
+      "findings": [
+        {
+          "rule": "UNGUARDED_LLM_SIDE_EFFECT",
+          "severity": "CRITICAL",
+          "penalty": 25,
+          "node": "Generate Brief -> Send via LINE",
+          "detail": "LLM output flows to external side effect without a deterministic Code/If/Switch guardrail."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Generate Brief",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "UNVALIDATED_LLM_OUTPUT",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Generate Brief",
+          "detail": "No strict JSON schema / JSON.parse validation detected for LLM output."
+        },
+        {
+          "rule": "NO_HUMAN_ESCALATION_PATH",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Generate Brief",
+          "detail": "Workflow executes side effects from LLM without any If/Switch escalation branch."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Generate Brief",
+          "detail": "HTTP Request has no options.timeout configured."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Send via LINE",
+          "detail": "HTTP Request has no options.timeout configured."
+        }
+      ]
+    },
+    {
+      "path": "OpenAI_and_LLMs/Dynamically generate a webpage from user request using OpenAI Structured Output.json",
+      "score": 75,
+      "grade": "WARN",
+      "nodes": 7,
+      "llmNodes": 2,
+      "rules": [
+        "ACTIVE_BY_DEFAULT",
+        "MISSING_ERROR_RESILIENCE",
+        "MISSING_HTTP_TIMEOUT"
+      ],
+      "findings": [
+        {
+          "rule": "ACTIVE_BY_DEFAULT",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "<workflow>",
+          "detail": "Top-level \"active\" is true."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Open AI - Using Structured Output",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI - JSON to HTML",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Open AI - Using Structured Output",
+          "detail": "HTTP Request has no options.timeout configured."
+        }
+      ]
+    },
+    {
+      "path": "OpenAI_and_LLMs/Generate audio from text using OpenAI and Webhook _ Text to Speech Workflow.json",
+      "score": 65,
+      "grade": "WARN",
+      "nodes": 5,
+      "llmNodes": 1,
+      "rules": [
+        "MISSING_ERROR_RESILIENCE",
+        "UNAUTHENTICATED_WEBHOOK",
+        "UNVALIDATED_LLM_OUTPUT"
+      ],
+      "findings": [
+        {
+          "rule": "UNAUTHENTICATED_WEBHOOK",
+          "severity": "HIGH",
+          "penalty": 15,
+          "node": "Webhook",
+          "detail": "Webhook has authentication=\"none\" with no immediate downstream secret check."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "UNVALIDATED_LLM_OUTPUT",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI",
+          "detail": "No strict JSON schema / JSON.parse validation detected for LLM output."
+        }
+      ]
+    },
+    {
+      "path": "OpenAI_and_LLMs/Prompt-based Object Detection with Gemini 2.0.json",
+      "score": 85,
+      "grade": "PASS",
+      "nodes": 14,
+      "llmNodes": 1,
+      "rules": [
+        "MISSING_ERROR_RESILIENCE",
+        "MISSING_HTTP_TIMEOUT"
+      ],
+      "findings": [
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Gemini 2.0 Object Detection",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Get Test Image",
+          "detail": "HTTP Request has no options.timeout configured."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Gemini 2.0 Object Detection",
+          "detail": "HTTP Request has no options.timeout configured."
+        }
+      ]
+    },
+    {
+      "path": "OpenAI_and_LLMs/YouTube Transcript to Executive Summary (Free).json",
+      "score": 75,
+      "grade": "WARN",
+      "nodes": 6,
+      "llmNodes": 1,
+      "rules": [
+        "MISSING_ERROR_RESILIENCE",
+        "UNAUTHENTICATED_WEBHOOK"
+      ],
+      "findings": [
+        {
+          "rule": "UNAUTHENTICATED_WEBHOOK",
+          "severity": "HIGH",
+          "penalty": 15,
+          "node": "Webhook",
+          "detail": "Webhook has authentication=\"none\" with no immediate downstream secret check."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "AI Analysis",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        }
+      ]
+    },
+    {
+      "path": "Other_Integrations_and_Use_Cases/Classify new bugs in Linear with OpenAI_s GPT-4 and move them to the right team.json",
+      "score": 75,
+      "grade": "WARN",
+      "nodes": 12,
+      "llmNodes": 1,
+      "rules": [
+        "MISSING_ERROR_RESILIENCE",
+        "MISSING_HTTP_TIMEOUT",
+        "UNVALIDATED_LLM_OUTPUT"
+      ],
+      "findings": [
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "UNVALIDATED_LLM_OUTPUT",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI",
+          "detail": "No strict JSON schema / JSON.parse validation detected for LLM output."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Get all linear teams",
+          "detail": "HTTP Request has no options.timeout configured."
+        }
+      ]
+    },
+    {
+      "path": "PDF_and_Document_Processing/Invoice data extraction with human-in-the-loop validation and auto-training using Cradl AI.json",
+      "score": 100,
+      "grade": "PASS",
+      "nodes": 10,
+      "llmNodes": 0,
+      "rules": [],
+      "findings": []
+    },
+    {
+      "path": "Slack/Venafi Cloud Slack Cert Bot.json",
+      "score": 30,
+      "grade": "HIGH RISK",
+      "nodes": 38,
+      "llmNodes": 1,
+      "rules": [
+        "MISSING_ERROR_RESILIENCE",
+        "MISSING_HTTP_TIMEOUT",
+        "MISSING_IDEMPOTENCY",
+        "UNAUTHENTICATED_WEBHOOK",
+        "UNGUARDED_LLM_SIDE_EFFECT",
+        "UNVALIDATED_LLM_OUTPUT"
+      ],
+      "findings": [
+        {
+          "rule": "UNGUARDED_LLM_SIDE_EFFECT",
+          "severity": "CRITICAL",
+          "penalty": 25,
+          "node": "OpenAI -> Send Message Request for Manual Approval",
+          "detail": "LLM output flows to external side effect without a deterministic Code/If/Switch guardrail."
+        },
+        {
+          "rule": "UNAUTHENTICATED_WEBHOOK",
+          "severity": "HIGH",
+          "penalty": 15,
+          "node": "Webhook",
+          "detail": "Webhook has authentication=\"none\" with no immediate downstream secret check."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "UNVALIDATED_LLM_OUTPUT",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "OpenAI",
+          "detail": "No strict JSON schema / JSON.parse validation detected for LLM output."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Venafi Request Certificate",
+          "detail": "HTTP Request has no options.timeout configured."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "VirusTotal HTTP Request",
+          "detail": "HTTP Request has no options.timeout configured."
+        },
+        {
+          "rule": "MISSING_IDEMPOTENCY",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Webhook",
+          "detail": "Webhook + side-effect workflow has no idempotency or deduplication key."
+        }
+      ]
+    },
+    {
+      "path": "Telegram/Internship Informer.json",
+      "score": 60,
+      "grade": "WARN",
+      "nodes": 30,
+      "llmNodes": 6,
+      "rules": [
+        "MISSING_ERROR_RESILIENCE",
+        "MISSING_HTTP_TIMEOUT",
+        "UNGUARDED_LLM_SIDE_EFFECT"
+      ],
+      "findings": [
+        {
+          "rule": "UNGUARDED_LLM_SIDE_EFFECT",
+          "severity": "CRITICAL",
+          "penalty": 25,
+          "node": "Analyst Agent -> Resend failed message",
+          "detail": "LLM output flows to external side effect without a deterministic Code/If/Switch guardrail."
+        },
+        {
+          "rule": "UNGUARDED_LLM_SIDE_EFFECT",
+          "severity": "CRITICAL",
+          "penalty": 25,
+          "node": "Analyst Fallback -> Resend failed message",
+          "detail": "LLM output flows to external side effect without a deterministic Code/If/Switch guardrail."
+        },
+        {
+          "rule": "UNGUARDED_LLM_SIDE_EFFECT",
+          "severity": "CRITICAL",
+          "penalty": 25,
+          "node": "Analyst Main -> Resend failed message",
+          "detail": "LLM output flows to external side effect without a deterministic Code/If/Switch guardrail."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Analyst Fallback",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Splitter Fallback",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Splitter Main",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_ERROR_RESILIENCE",
+          "severity": "MEDIUM",
+          "penalty": 10,
+          "node": "Analyst Main",
+          "detail": "LLM node has no retryOnFail, onError, or workflow errorWorkflow."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Firecrawl Scrape",
+          "detail": "HTTP Request has no options.timeout configured."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "serpapi_request",
+          "detail": "HTTP Request has no options.timeout configured."
+        },
+        {
+          "rule": "MISSING_HTTP_TIMEOUT",
+          "severity": "LOW",
+          "penalty": 5,
+          "node": "Send Whatsapp Message",
+          "detail": "HTTP Request has no options.timeout configured."
+        }
+      ]
+    }
+  ],
+  "audited_at": "2026-12-25"
+}
